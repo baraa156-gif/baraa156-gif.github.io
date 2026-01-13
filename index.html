@@ -3,79 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Introduce</title>
+<title>Perkenalan</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
-
 body{
   margin:0;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  background: linear-gradient(135deg, #0f172a, #1e293b, #312e81);
+  font-family:Segoe UI, Arial, sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
   color:white;
   min-height:100vh;
 }
-
-/* wave */
-.wave{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  overflow:hidden;
-  line-height:0;
-}
-
-.wave svg{
-  position:relative;
-  display:block;
-  width:calc(100% + 1.3px);
-  height:120px;
-}
-
 .container{
-  position:relative;
   max-width:420px;
-  margin:140px auto 40px;
+  margin:120px auto;
   padding:20px;
 }
-
 .card{
   background:rgba(15,23,42,0.85);
-  backdrop-filter: blur(10px);
+  backdrop-filter:blur(10px);
   border-radius:20px;
   padding:24px;
-  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
 }
-
 h2{
   text-align:center;
-  margin-bottom:8px;
+  margin-bottom:6px;
 }
-
 .subtitle{
   text-align:center;
   font-size:14px;
   color:#c7d2fe;
   margin-bottom:20px;
 }
-
 input, textarea{
   width:100%;
   padding:14px;
   margin-top:12px;
   border-radius:12px;
   border:none;
-  outline:none;
   font-size:14px;
 }
-
-textarea{
-  resize:none;
-}
-
+textarea{ resize:none; }
 button{
   width:100%;
   padding:15px;
@@ -87,14 +55,7 @@ button{
   background:linear-gradient(135deg,#3b82f6,#6366f1);
   color:white;
   cursor:pointer;
-  transition:0.3s;
 }
-
-button:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 25px rgba(59,130,246,0.4);
-}
-
 .footer{
   text-align:center;
   font-size:12px;
@@ -102,55 +63,75 @@ button:hover{
   color:#9ca3af;
 }
 </style>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("EWaVQD1StxEygriT9"); // PUBLIC KEY (SUDAH TERPASANG)
+})();
+</script>
 </head>
 
 <body>
-
-<!-- Wave -->
-<div class="wave">
-<svg viewBox="0 0 500 150" preserveAspectRatio="none">
-  <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,0.00 L0.00,0.00 Z"
-        style="stroke:none; fill:#020617;"></path>
-</svg>
-</div>
-
 <div class="container">
   <div class="card">
 
-    <h2>👋 Halo, Bagas putra</h2>
+    <h2>👋 Perkenalan</h2>
     <div class="subtitle">
-      Silakan perkenalkan diri Anda melalui form di bawah
-      wajib untuk di isi!!!
+      Silakan perkenalkan diri Anda melalui form berikut
     </div>
+
     <input type="text" id="nama" placeholder="Nama lengkap">
     <textarea id="pesan" rows="4" placeholder="Pesan / tujuan menghubungi"></textarea>
 
-    <!-- honeypot -->
+    <!-- Honeypot anti bot -->
     <input type="text" id="website" style="display:none">
 
-    <button onclick="kirimEmail()">Kirim Pesan</button>
+    <button onclick="kirimPesan()">Kirim Pesan</button>
 
     <div class="footer">
-      Tolog jangan spam
+      Website perkenalan profesional
     </div>
 
   </div>
 </div>
 
 <script>
-function kirimEmail(){
-  let nama = document.getElementById("nama").value.trim();
-  let pesan = document.getElementById("pesan").value.trim();
-  let bot = document.getElementById("website").value;
+function kirimPesan(){
+  const nama = document.getElementById("nama").value.trim();
+  const pesan = document.getElementById("pesan").value.trim();
+  const bot = document.getElementById("website").value;
 
-  if(bot !== "") return;
+  if(bot !== "") return; // anti bot
 
   if(nama === "" || pesan === ""){
     alert("Nama dan pesan wajib diisi");
     return;
   }
 
-  alert("Form siap dihubungkan ke EmailJS 👍");
+  if(pesan.length > 500){
+    alert("Pesan maksimal 500 karakter");
+    return;
+  }
+
+  emailjs.send(
+    "service_4oxfyjo",   // ← GANTI
+    "service_4oxfyjo",  // ← GANTI
+    {
+      nama: nama,
+      pesan: pesan
+    }
+  ).then(
+    function(){
+      alert("Pesan berhasil dikirim");
+      document.getElementById("nama").value = "";
+      document.getElementById("pesan").value = "";
+    },
+    function(){
+      alert("Gagal mengirim pesan");
+    }
+  );
 }
 </script>
 
