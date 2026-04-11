@@ -1,137 +1,115 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Perkenalan</title>
+<title>Happy Birthday Kak Shey 🎉</title>
 
 <style>
-body{
-  margin:0;
-  font-family:Segoe UI, Arial, sans-serif;
-  background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
-  color:white;
-  min-height:100vh;
-}
-.container{
-  max-width:420px;
-  margin:120px auto;
-  padding:20px;
-}
-.card{
-  background:rgba(15,23,42,0.85);
-  backdrop-filter:blur(10px);
-  border-radius:20px;
-  padding:24px;
-  box-shadow:0 20px 40px rgba(0,0,0,.4);
-}
-h2{
-  text-align:center;
-  margin-bottom:6px;
-}
-.subtitle{
-  text-align:center;
-  font-size:14px;
-  color:#c7d2fe;
-  margin-bottom:20px;
-}
-input, textarea{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border-radius:12px;
-  border:none;
-  font-size:14px;
-}
-textarea{ resize:none; }
-button{
-  width:100%;
-  padding:15px;
-  margin-top:18px;
-  border:none;
-  border-radius:14px;
-  font-size:16px;
-  font-weight:bold;
-  background:linear-gradient(135deg,#3b82f6,#6366f1);
-  color:white;
-  cursor:pointer;
-}
-.footer{
-  text-align:center;
-  font-size:12px;
-  margin-top:15px;
-  color:#9ca3af;
-}
-</style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ffd6ec, #ffe9a7);
+        text-align: center;
+        overflow: hidden;
+    }
 
-<!-- EMAILJS -->
-<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-<script>
-(function(){
-  emailjs.init("EWaVQD1StxEygriT9"); // PUBLIC KEY (SUDAH TERPASANG)
-})();
-</script>
+    h1 {
+        font-size: 40px;
+        margin-top: 50px;
+        color: #ff4da6;
+        animation: pop 1s infinite alternate;
+    }
+
+    @keyframes pop {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
+    p {
+        font-size: 20px;
+        color: #333;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        width: 80%;
+        max-width: 400px;
+        margin: 30px auto;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff4da6;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #ff1a8c;
+    }
+
+    .hidden {
+        display: none;
+        margin-top: 15px;
+    }
+
+    /* confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: red;
+        top: -10px;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+</style>
 </head>
 
 <body>
-<div class="container">
-  <div class="card">
 
-    <h2>👋 Perkenalan</h2>
-    <div class="subtitle">
-      Silakan perkenalkan diri Anda melalui form berikut
-    </div>
+<h1>🎉 Happy Birthday 🎉</h1>
 
-    <input type="text" id="nama" placeholder="Nama lengkap">
-    <textarea id="pesan" rows="4" placeholder="Pesan / tujuan menghubungi"></textarea>
+<div class="card">
+    <h2>Kak Shey 💖</h2>
+    <p>Selamat ulang tahun yang ke-23 🎂</p>
 
-    <!-- Honeypot anti bot -->
-    <input type="text" id="website" style="display:none">
+    <button onclick="showMessage()">Klik sini 😆</button>
 
-    <button onclick="kirimPesan()">Kirim Pesan</button>
-
-    <div class="footer">
-      Website perkenalan profesional
-    </div>
-
-  </div>
+    <p class="hidden" id="msg">
+        Semoga makin cantik, makin bahagia,  
+        dan semua yang kamu inginkan tercapai ✨  
+        Jangan lupa tetap jadi Kak Shey yang lucu ya 😝💖
+    </p>
 </div>
 
 <script>
-function kirimPesan(){
-  const nama = document.getElementById("nama").value.trim();
-  const pesan = document.getElementById("pesan").value.trim();
-  const bot = document.getElementById("website").value;
+function showMessage() {
+    document.getElementById("msg").style.display = "block";
+}
 
-  if(bot !== "") return; // anti bot
-
-  if(nama === "" || pesan === ""){
-    alert("Nama dan pesan wajib diisi");
-    return;
-  }
-
-  if(pesan.length > 500){
-    alert("Pesan maksimal 500 karakter");
-    return;
-  }
-
-  emailjs.send(
-    "service_4oxfyjo",   // ← GANTI
-    "service_4oxfyjo",  // ← GANTI
-    {
-      nama: nama,
-      pesan: pesan
-    }
-  ).then(
-    function(){
-      alert("Pesan berhasil dikirim");
-      document.getElementById("nama").value = "";
-      document.getElementById("pesan").value = "";
-    },
-    function(){
-      alert("Gagal mengirim pesan");
-    }
-  );
+/* confetti generator */
+for (let i = 0; i < 30; i++) {
+    let confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor = 
+        ["#ff4da6", "#ffd700", "#00e6e6"][Math.floor(Math.random()*3)];
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(confetti);
 }
 </script>
 
