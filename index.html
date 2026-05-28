@@ -1,117 +1,283 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Kak Shey 🎉</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BaraaSkuyy — Links</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-<style>
+    :root {
+      --red: #ff2d2d;
+      --red2: #ff6a00;
+      --dark: #0a0a0a;
+      --card: #111111;
+      --border: #1e1e1e;
+      --text: #f0f0f0;
+      --muted: #666;
+    }
+
     body {
-        margin: 0;
-        font-family: 'Comic Sans MS', cursive;
-        background: linear-gradient(135deg, #ffd6ec, #ffe9a7);
-        text-align: center;
-        overflow: hidden;
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
 
-    h1 {
-        font-size: 40px;
-        margin-top: 50px;
-        color: #ff4da6;
-        animation: pop 1s infinite alternate;
+    /* Animated grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,45,45,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,45,45,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+      pointer-events: none;
     }
 
-    @keyframes pop {
-        from { transform: scale(1); }
-        to { transform: scale(1.1); }
+    @keyframes gridMove {
+      0% { transform: translate(0,0); }
+      100% { transform: translate(40px, 40px); }
     }
 
-    p {
-        font-size: 20px;
-        color: #333;
+    /* Glow orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
     }
+    .orb1 {
+      width: 400px; height: 400px;
+      background: var(--red);
+      top: -100px; left: -100px;
+      animation: float1 8s ease-in-out infinite;
+    }
+    .orb2 {
+      width: 300px; height: 300px;
+      background: var(--red2);
+      bottom: -80px; right: -80px;
+      animation: float2 10s ease-in-out infinite;
+    }
+    @keyframes float1 {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(30px, 30px); }
+    }
+    @keyframes float2 {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(-20px, -20px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+      animation: fadeUp 0.8s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(30px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .profile {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 28px;
+      font-weight: 900;
+      color: white;
+      box-shadow: 0 0 30px rgba(255,45,45,0.4);
+      position: relative;
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, var(--red), var(--red2)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .username {
+      font-family: 'Orbitron', monospace;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--red), var(--red2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border));
+    }
+    .divider::after { background: linear-gradient(90deg, var(--border), transparent); }
+    .divider span {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Link cards */
+    .cards { display: flex; flex-direction: column; gap: 14px; }
 
     .card {
-        background: white;
-        padding: 20px;
-        border-radius: 20px;
-        width: 80%;
-        max-width: 400px;
-        margin: 30px auto;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      animation: fadeUp 0.8s ease both;
+    }
+    .card:nth-child(1) { animation-delay: 0.15s; }
+    .card:nth-child(2) { animation-delay: 0.3s; }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,45,45,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card:hover::before { opacity: 1; }
+
+    /* Saweria card accent */
+    .card.saweria { border-color: #ff6a00; }
+    .card.saweria:hover { border-color: #ff9940; box-shadow: 0 8px 30px rgba(255,106,0,0.2); }
+
+    /* Roblox card accent */
+    .card.roblox { border-color: #ff2d2d; }
+    .card.roblox:hover { border-color: #ff5555; box-shadow: 0 8px 30px rgba(255,45,45,0.2); }
+
+    .icon {
+      width: 46px; height: 46px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+    .saweria .icon { background: rgba(255,106,0,0.15); }
+    .roblox  .icon { background: rgba(255,45,45,0.15); }
+
+    .card-text { flex: 1; }
+    .card-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+    .saweria .card-label { color: #ff9940; }
+    .roblox  .card-label { color: #ff5555; }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
     }
 
-    button {
-        padding: 12px 20px;
-        border: none;
-        border-radius: 10px;
-        background: #ff4da6;
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        margin-top: 10px;
+    .arrow {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s, color 0.2s;
     }
+    .card:hover .arrow { transform: translateX(4px); color: var(--text); }
 
-    button:hover {
-        background: #ff1a8c;
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: #333;
+      letter-spacing: 1px;
     }
-
-    .hidden {
-        display: none;
-        margin-top: 15px;
-    }
-
-    /* confetti */
-    .confetti {
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        background: red;
-        top: -10px;
-        animation: fall 5s linear infinite;
-    }
-
-    @keyframes fall {
-        to {
-            transform: translateY(100vh);
-        }
-    }
-</style>
+  </style>
 </head>
-
 <body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
 
-<h1>🎉 Happy Birthday 🎉</h1>
+  <div class="container">
+    <div class="profile">
+      <div class="avatar">B</div>
+      <div class="username">BaraaSkuyy</div>
+      <div class="tagline">My Links</div>
+    </div>
 
-<div class="card">
-    <h2>Kak Shey 💖</h2>
-    <p>Selamat ulang tahun yang ke-23 🎂</p>
+    <div class="divider"><span>navigasi</span></div>
 
-    <button onclick="showMessage()">Klik sini 😆</button>
+    <div class="cards">
+      <a class="card saweria" href="https://saweria.co/BaraaSkuyy" target="_blank" rel="noopener">
+        <div class="icon">💸</div>
+        <div class="card-text">
+          <div class="card-label">Saweria</div>
+          <div class="card-desc">Support / Donasi ke BaraaSkuyy</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
 
-    <p class="hidden" id="msg">
-        Semoga makin cantik, makin bahagia,  
-        dan semua yang kamu inginkan tercapai ✨  
-        Jangan lupa tetap jadi Kak Shey yang lucu ya 😝💖
-    </p>
-</div>
+      <a class="card roblox" href="https://www.roblox.com/share?code=62a787cc1cc7344da678815bc485e16c&type=Server" target="_blank" rel="noopener">
+        <div class="icon">🎮</div>
+        <div class="card-text">
+          <div class="card-label">Private Server Violance Distric</div>
+          <div class="card-desc">Join Private Server Roblox ku</div>
+        </div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
 
-<script>
-function showMessage() {
-    document.getElementById("msg").style.display = "block";
-}
-
-/* confetti generator */
-for (let i = 0; i < 30; i++) {
-    let confetti = document.createElement("div");
-    confetti.classList.add("confetti");
-    confetti.style.left = Math.random() * 100 + "vw";
-    confetti.style.backgroundColor = 
-        ["#ff4da6", "#ffd700", "#00e6e6"][Math.floor(Math.random()*3)];
-    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
-    document.body.appendChild(confetti);
-}
-</script>
-
+    <div class="footer">© BaraaSkuyy — All rights reserved</div>
+  </div>
 </body>
 </html>
